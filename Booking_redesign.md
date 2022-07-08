@@ -360,7 +360,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178051639-2029c096-33b6-4486-bccf-88e32f85ee2f.gif">
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178054482-52ac95b8-df54-4b42-839f-9b1a43959bc6.gif">
         </td>
     </tr>
 </table>
@@ -384,10 +384,11 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+            <img width="500" height="550" alt="image" src="https://user-images.githubusercontent.com/72749783/178053242-83d96628-2f5b-42f6-a5c4-26943fb93eb9.gif">
         </td>
     </tr>
 </table>
+
 ## 6.2. 리뷰 작성
   * 책 검색 ( 팝업 방식의 책 검색창 ) 
     * 책 선택(클릭) 시 제목과 isbn 정보를 가지고 부모창으로 들고온다. <br>
