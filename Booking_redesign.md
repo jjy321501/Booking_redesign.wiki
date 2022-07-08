@@ -1,23 +1,19 @@
 # 1. 메인 페이지
 ------
 ## 1.1. 도서 추천 캐러셀
-
-<tr>
-        <td colspan="2" align="center">
-        비밀번호 수정 Before & After
-        </td>
-        <td colspan="2" align="center">
-        주문 내역 Before & After
+<table>
+    <tr>
+        <td align="center">
+        도서 추천 캐러셀
         </td>
     </tr>
-    <tr>
+    <tr>      
         <td align="center" >
-           <img src="https://user-images.githubusercontent.com/72749783/177814438-116e1d52-26e1-416b-a1dd-9f21dbe4c0cd.PNG"   width="150" height="200">
-       </td>
-       <td>
-           <img src="https://user-images.githubusercontent.com/72749783/177814460-df1210c3-82ad-470e-9b30-f6245b023464.PNG"   width="150" height="200">
-       </td>
-
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178042299-9ba79f98-db51-4256-8459-5dacedded6f0.gif">
+        </td>
+    </tr>
+</table>
+    
 * <U>**최근 검색어**</U> 와 <U>**관심사**</U>를 기반으로한 도서 추천 캐러셀
 
 ```
@@ -33,9 +29,22 @@ if(로그인 한 경우){
 ```
 <br>
 
-## 1.2. Booking 버튼   
 
-* <U>**관심사**</U> 를 기반으로한 맞춤 도서 추천 버튼
+## 1.2. Booking 버튼   
+<table>
+    <tr>
+        <td align="center">
+        Booking 버튼
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178042309-77ab7245-c9b2-4a4e-b623-bbca78356dd1.gif">
+        </td>
+    </tr>
+</table>
+
+ *  <U>**관심사**</U>를 기반으로한 맞춤 도서 추천 버튼
 
 ```
 // Booking 로직 
@@ -53,6 +62,19 @@ if(로그인 한 경우){
 <br>
 
 # 2. 로그인 기능
+<table>
+    <tr>
+        <td align="center">
+        모달 로그인
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178043327-6e9ecce8-8d8d-44ab-b7bf-7f7741483a3f.gif">
+        </td>
+    </tr>
+</table>
+
 ## 2.1. 모달 방식 로그인
   * 모달 바깥영역을 클릭하면 창이 닫힙니다.
   * 정규표현식에 위배시, 숨겨진 요소에 <U>**클래스를 부여하는 방식**</U> 으로 유효성검사 결과를 드러냅니다.
