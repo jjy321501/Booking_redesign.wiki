@@ -2,6 +2,22 @@
 ------
 ## 1.1. 도서 추천 캐러셀
 
+<tr>
+        <td colspan="2" align="center">
+        비밀번호 수정 Before & After
+        </td>
+        <td colspan="2" align="center">
+        주문 내역 Before & After
+        </td>
+    </tr>
+    <tr>
+        <td align="center" >
+           <img src="https://user-images.githubusercontent.com/72749783/177814438-116e1d52-26e1-416b-a1dd-9f21dbe4c0cd.PNG"   width="150" height="200">
+       </td>
+       <td>
+           <img src="https://user-images.githubusercontent.com/72749783/177814460-df1210c3-82ad-470e-9b30-f6245b023464.PNG"   width="150" height="200">
+       </td>
+
 * <U>**최근 검색어**</U> 와 <U>**관심사**</U>를 기반으로한 도서 추천 캐러셀
 
 ```
