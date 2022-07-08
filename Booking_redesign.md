@@ -312,7 +312,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178050991-9f54154b-ebbb-4b5c-bda0-99dc2d98f02f.gif">
         </td>
     </tr>
 </table>
@@ -360,7 +360,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178051639-2029c096-33b6-4486-bccf-88e32f85ee2f.gif">
         </td>
     </tr>
 </table>
