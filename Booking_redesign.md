@@ -236,8 +236,8 @@ $(document).ready(function () {
 <br>
 
 # 4. 전체 도서 페이지
-## 4.1 분류별 도서 ( 카테고리 )
-  * 네이버 책 API 에서 제공하는 대분류 25가지 및 소분류로 구분지은 기능 
+## 4.1 분류별 도서 
+  * 네이버 책 API 에서 제공하는 대분류 25가지 및 소분류로 구분지은 기능
   * 인기도서 / 최신도서 / 추천도서 기능
     * 판매량 순 정렬
     * 출간일 순 정렬
@@ -249,8 +249,32 @@ $(document).ready(function () {
   * 별점 평점 기능
   * 리뷰 수 기능
   * 장바구니 담기, 바로 구매 기능
-  * 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 정렬
+  * Top 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 정렬
     * 각 탭별로 인피니트 스크롤 페이징 기능
+    ```
+    $(window).on("scroll", function(){
+        if (scrollCount <= 3) {
+            //위쪽으로 스크롤된 길이 구하기
+            var scrollTop=$(window).scrollTop();
+            //window 의 높이
+            var windowHeight=$(window).height();
+            //document(문서)의 높이
+            var documentHeight=$(document).height();
+            //바닥까지 스크롤 되었는지 여부
+            var isBottom = scrollTop + windowHeight >= documentHeight;
+            if(isBottom){//만일 바닥까지 스크롤 했다면...
+            $('.load-more').attr('class','load-more-on');	
+                setTimeout(() => {
+                    scrollCount++;
+                    topBestSeller(start+(10*scrollCount));
+                    $('.load-more-on').attr('class','load-more');
+                }, 100);
+            }
+        }else{
+            $('.load-more').hide();
+        }
+    });	
+    ```
 <br>
 
 # 6. 도서 리뷰 페이지
@@ -304,6 +328,7 @@ $(document).ready(function () {
 
   * 작성 필수 요소 유효성 검사
     * Validate.js 라이브러리 활용한 Form 제출 막기
+
     ```
     //by 준영, Validate.js 라이브러리 
     $(document).ready(function () { 
@@ -377,28 +402,131 @@ $(document).ready(function () {
 # 7. 마이페이지
 ## 7.1. 활동정보 
   * 작성글 / 작성댓글 / 북카트 / 주문내역
-    * 작성한 리뷰를 모아서 확인할 수 있다.
-    * 작성한 댓글을 모아서 확인할 수 있다.
+    * 작성한 리뷰들을 한 눈에 확인할 수 있다.
+    * 작성한 댓글들을 한 눈에 확인할 수 있다.
     * 북카트에 담은 상품을 확인할 수 있다.
     * 주문 내역을 확인할 수 있다.
       * pickadate.js 라이브러리를 활용한 기간별 조회 기능
 <br>
 
-## 7.2. 계정관리
+## 7.2. 계정 관리
   * 계정정보 수정 / 비밀번호 수정 / 최근 검색 기록 관리
-    * 
-    *
-    *
+    * 계정정보 수정
+      * 프로필 이미지를 변경할 수 있다.
+      * 이메일을 수정할 수 있다.
+      * 관심사를 수정할 수 있다.
+    * 비밀번호 수정
+      * validate.js 를 이용한 비밀번호 수정 유효성 검사
+    * 최근 검색 기록
+      * 최근 검색어를 삭제할 수 있다.
 <br>
 
 # 8. 북카트 
 ## 8.1. 상품 관리
   * 수량 변경
+    * 클릭한 증가, 감소 버튼 인접한 input 요소의 val() 값을 조절합니다. 
+    <br>
+
+    ```
+    //by준영 수량 +- 기능_210311-----------------------------
+    $('.plus').click(function(){ 
+        //증가버튼에 인접한 input type="number" 선택
+        var  $input = $(this).parent().find("input[type=number]");
+        //현재 숫자값
+        var currentNumber = parseInt( $input.val() );
+        if(currentNumber >= 100){
+            currentNumber;
+        }else{
+            currentNumber++;//1 증가 시키기
+            //증가 시킨값 다시 넣어주기
+            $input.val( currentNumber );
+        }
+    });
+    $('.minus').click(function(){ 
+        //감소버튼에 인접한 input type="number" 선택
+        var  $input = $(this).parent().find("input[type=number]");
+        //현재 숫자값
+        var currentNumber = parseInt( $input.val() );
+        if(currentNumber <= 1){
+            currentNumber;
+        }else{
+            currentNumber--;//1 감소시키기
+            //감소 시킨값 다시 넣어주기
+            $input.val( currentNumber );
+        }
+    });
+    ```
+
   * 상품 삭제
+    * 해당 열의 상품을 삭제합니다.
+    <br>
+
+    ```
+    function deleteCart(cartId){
+	var deleteConfirm = confirm("해당 책을 삭제 하시겠습니까?");
+	if(deleteConfirm == true) {
+	    $.ajax({
+	        url:"${pageContext.request.contextPath}/v1/user/${sessionScope.id}/cart/"+cartId,
+	        method:"delete",
+	    }).done(function(response){
+		location.reload();
+	    });
+	} else {
+	    return false;
+        }
+    }
+    ```
+
   * 선택 삭제
+    * 북카트 내 상품을 전체 선택, 삭제할 수 있습니다.
+    * 체크박스로 선택상품만 삭제할 수 있습니다.
+    ```
+    //by준영, 체크박스 전체선택,전체해제 기능_210307
+    $("#allCheck").click(function(){
+        var chk = $("#allCheck").prop("checked");
+        if(chk) {
+            $(".chBox").prop("checked", true);
+        } else {
+            $(".chBox").prop("checked", false);
+        }
+    });
+    //by준영, 체크박스 선택한 값을 읽어서 삭제한는 ajax로직_210311
+    function deleteChk(){
+        var valueArr = new Array();
+        var list =$("input[name='chBox']");
+        for(var i=0; i< list.length; i++){
+            if(list[i].checked){//선택되어 있으면 배열에 값을 저장
+                valueArr.push(list[i].value);	
+            }
+        }
+        if(valueArr.length == 0){
+            alert("선택된 항목이 없습니다.");
+        }else{
+            var chk = confirm("정말 삭제하시겠습니까");
+            for(var j=0; j<valueArr.length; j++) {
+                $.ajax({
+                    url:"${pageContext.request.contextPath }/v1/user/${sessionScope.id}/cart/"+valueArr[j],
+                    type:'delete',
+                    traditional :true,
+                    data:{'valueArr' : valueArr},
+                    success:function(){
+                        if(chk && j == valueArr.length){
+                            location.replace("${pageContext.request.contextPath }/user/${sessionScope.id}/cart");
+                        }else{
+                            return false;
+                        }
+                    }
+                })
+            }				
+        }
+    }
+    ```
+ 
+<br>
 
 # 9. 서점 찾기
 ## 9.1 서점 검색
   * 지역별 서점 검색
+    * 지역을 선택해서 서점을 찾을수 있습니다.
   * 브랜드별 서점 검색
-
+    * 지정한 서점을 찾을수 있습니다.
