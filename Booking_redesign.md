@@ -162,8 +162,8 @@ if(로그인 한 경우){
         </td>
     </tr>
     <tr>      
-        <td>            
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044881-31b1ff31-8216-4b90-93c8-f0348b52f028.gif">
+        <td>        
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178048919-5ae0c580-62f0-40fc-89d1-a4a21403f8eb.gif">
         </td>
     </tr>
 </table>
@@ -282,6 +282,19 @@ if(로그인 한 경우){
 <br>
 
 # 4. 전체 도서 페이지
+<table>
+    <tr>
+        <td align="center">
+        분류별 도서
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178049734-aed93c0e-17dc-4ce5-8201-57c5d487780f.gif">
+        </td>
+    </tr>
+</table>
+
 ## 4.1 분류별 도서 
   * 네이버 책 API 에서 제공하는 대분류 25가지 및 소분류로 구분지은 기능
   * 인기도서 / 최신도서 / 추천도서 기능
@@ -291,6 +304,19 @@ if(로그인 한 경우){
 <br>
 
 # 5. 베스트셀러 페이지
+<table>
+    <tr>
+        <td align="center">
+        Top 200 베스트셀러
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
+
 ## 5.1. Top 200 베스트셀러
   * 별점 평점 기능
   * 리뷰 수 기능
@@ -326,6 +352,19 @@ if(로그인 한 경우){
 <br>
 
 # 6. 도서 리뷰 페이지
+<table>
+    <tr>
+        <td align="center">
+        리뷰 게시판
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
+
 ## 6.1. 리뷰 게시판
   * 조회순 / 별점순 / 최신순 정렬
   * 리뷰 게시판 페이징
@@ -337,6 +376,18 @@ if(로그인 한 경우){
     * 클릭 시 confirm() 메소드로 확인창 출력  
 <br>
 
+<table>
+    <tr>
+        <td align="center">
+        리뷰 작성
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
 ## 6.2. 리뷰 작성
   * 책 검색 ( 팝업 방식의 책 검색창 ) 
     * 책 선택(클릭) 시 제목과 isbn 정보를 가지고 부모창으로 들고온다. <br>
@@ -449,6 +500,19 @@ if(로그인 한 경우){
 <br>
 
 # 7. 마이페이지
+<table>
+    <tr>
+        <td align="center">
+        활동 정보
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
+
 ## 7.1. 활동정보 
   * 작성글 / 작성댓글 / 북카트 / 주문내역
     * 작성한 리뷰들을 한 눈에 확인할 수 있다.
@@ -457,6 +521,18 @@ if(로그인 한 경우){
     * 주문 내역을 확인할 수 있다.
       * pickadate.js 라이브러리를 활용한 기간별 조회 기능
 <br>
+<table>
+    <tr>
+        <td align="center">
+        계정 관리
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
 
 ## 7.2. 계정 관리
   * 계정정보 수정 / 비밀번호 수정 / 최근 검색 기록 관리
@@ -470,7 +546,20 @@ if(로그인 한 경우){
       * 최근 검색어를 삭제할 수 있다.
 <br>
 
-# 8. 북카트 
+# 8. 북카트
+<table>
+    <tr>
+        <td align="center">
+        북카트
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
+ 
 ## 8.1. 상품 관리
   * 수량 변경
     * 클릭한 증가, 감소 버튼 인접한 input 요소의 val() 값을 조절합니다. 
@@ -575,6 +664,19 @@ if(로그인 한 경우){
 <br>
 
 # 9. 서점 찾기
+<table>
+    <tr>
+        <td align="center">
+        서점 찾기
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+        </td>
+    </tr>
+</table>
+
 ## 9.1 서점 검색
   * 지역별 서점 검색
     * 지역을 선택해서 서점을 찾을수 있습니다.
