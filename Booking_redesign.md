@@ -118,7 +118,8 @@ function login(){
 <br>
 
 # 3. 회원가입 기능
-## 3.1. Validate.js 라이브러리 이용한 유효성 검사
+## 3.1. 회원가입 유효성 검사 
+  * Validate.js 라이브러리를 이용한 유효성 검사
   * 유효성 검사 위배 시
     * 입력창 focus 및 border 선이 붉게 강조됩니다.
     * 위배사항 메시지가 안내됩니다.  
@@ -268,25 +269,136 @@ $(document).ready(function () {
   * 책 검색 ( 팝업 방식의 책 검색창 ) 
     * 책 선택(클릭) 시 제목과 isbn 정보를 가지고 부모창으로 들고온다.
     ```
+    //by 준영, 책 선택 및 팝업닫기
+    $('.move').on('click', function(e){
+        e.preventDefault();
+		
+        var name = $(this).data('title');
+        var isbn = $(this).data('isbn');
+        var image = $(this).data('image');
+        //hmtl 마크업 떼기
+        var title = name.replace(/(<([^>]+)>)/ig,"");
+        var bookChk = $(opener.document).find('input[id=bookSelect]');
+		
+        $(opener.document).find('#bookTitle').val(title);
+        $(opener.document).find('#isbn').val(isbn);
+        $(opener.document).find('#imagePath').val(image);
+        $(opener.document).find('#selected').attr("src" , image );
+		
+        if(bookChk.is(':checked') == false){
+            bookChk.click();
+        }
+		
+        $(opener.document).find('#selected').css({
+	    "width":"147px" ,
+	    "height":"167px",
+	    "border":"1px solid #333",
+	    "border-radius":"6px",
+            "position":"absolute",
+	    "top":"-2px",
+	    "left":"-1px"	
+        });
+        window.close();
+    })
     ```
 
   * 작성 필수 요소 유효성 검사
     * Validate.js 라이브러리 활용한 Form 제출 막기
-
-```
-``` 
- 
+    ```
+    //by 준영, Validate.js 라이브러리 
+    $(document).ready(function () { 
+		
+    $('#insertForm').validate({
+        errorPlacement: function(error, element) {
+            if(element.is("#bookSelect")){
+        	$('#searchBtn, #title-L, #isbn-L').after(error);
+            }else if(element.is("#reviewTitle")){
+        	$('#reviewTitle-L').after(error);
+            }else if(element.is("#star_Chk")){
+        	$('#star-L').after(error);
+            }else if(element.is("#content")){
+        	$('#content-L').after(error);
+            }
+        },
+    	rules: {
+    	    bookSelect:{
+    		required: true
+    	    },
+            reviewTitle: {
+                required: true
+            },
+	    star_Chk: {
+                required: true
+            },               
+            content: {
+                required: true
+            }
+        },
+        messages: {
+            bookSelect: "*",
+            bookTitle: "*",
+            reviewTitle: "*",
+            star_Chk: "*",
+            content: "*"
+        },
+        submitHandler: function (frm){
+            var spoCheckYn = $('input:checkbox[id="spoCheck"]').is(":checked");
+    	    var spoCheckData = (spoCheckYn ? "Y" : "N");
+    		
+    	    var data = {
+    	        isbn : $("#isbn").val(),
+    		reviewTitle : $("#reviewTitle").val(),
+    		rating : $("#rating").val(),
+                content : $("#content").val(),
+    		spoCheck : spoCheckData,
+    		bookTitle : $("#bookTitle").val(),
+    		imagePath : $("#selected").attr('src')
+    	    };
+    	    $.ajax({
+    		url:"${pageContext.request.contextPath}/v1/review",
+    		method:"post",
+    		dataType : "json",
+    	    	contentType : "application/json; charset=utf-8",
+    		data : JSON.stringify(data),
+    		success:function(data) {
+    	            location.href="${pageContext.request.contextPath }/reviews";
+    		},
+    		error : function(data) {
+    		    alert('저장 실패');
+    	        }
+            });
+        },
+        success: function(e){
+        }    
+    });
+    ``` 
+<br>
 
 # 7. 마이페이지
+## 7.1. 활동정보 
+  * 작성글 / 작성댓글 / 북카트 / 주문내역
+    * 작성한 리뷰를 모아서 확인할 수 있다.
+    * 작성한 댓글을 모아서 확인할 수 있다.
+    * 북카트에 담은 상품을 확인할 수 있다.
+    * 주문 내역을 확인할 수 있다.
+      * pickadate.js 라이브러리를 활용한 기간별 조회 기능
+<br>
 
+## 7.2. 계정관리
+  * 계정정보 수정 / 비밀번호 수정 / 최근 검색 기록 관리
+    * 
+    *
+    *
+<br>
 
 # 8. 북카트 
+## 8.1. 상품 관리
+  * 수량 변경
+  * 상품 삭제
+  * 선택 삭제
 
 # 9. 서점 찾기
+## 9.1 서점 검색
+  * 지역별 서점 검색
+  * 브랜드별 서점 검색
 
-
-
-
-***
-
-***
