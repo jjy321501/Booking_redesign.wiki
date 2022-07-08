@@ -70,7 +70,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178043327-6e9ecce8-8d8d-44ab-b7bf-7f7741483a3f.gif">
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
         </td>
     </tr>
 </table>
@@ -148,12 +148,26 @@ if(로그인 한 경우){
 ## 2.2. 테스터 로그인 기능
 
 
- * 원활한 테스팅을 위한 테스터용 로그인 기능.
+ * 간단한 테스팅을 위한 테스터용 로그인 기능.
  * <U>**테스터 로그인**</U> 클릭 시 테스팅계정으로 자동 로그인이 됩니다.
 
 <br>
 
 # 3. 회원가입 기능
+
+<table>
+    <tr>
+        <td align="center">
+        회원가입 유효성 검사
+        </td>
+    </tr>
+    <tr>      
+        <td>            
+            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044881-31b1ff31-8216-4b90-93c8-f0348b52f028.gif">
+        </td>
+    </tr>
+</table>
+
 ## 3.1. 회원가입 유효성 검사 
   * Validate.js 라이브러리를 이용한 유효성 검사
   * 유효성 검사 위배 시
