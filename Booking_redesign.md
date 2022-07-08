@@ -43,13 +43,13 @@ if(로그인 한 경우){
 <br>
 
 ```
-//by 준영, 로그인버튼 클릭시 유효성체크 및 제출
-var loginClickCheck = 0;
+    //by 준영, 로그인버튼 클릭시 유효성체크 및 제출
+    var loginClickCheck = 0;
 
-//영소문자 조합 정규표현식
-var alphanumeric = /^(?=.*\d)(?=.*[a-z])[0-9a-z]*$/;
+    //영소문자 조합 정규표현식
+    var alphanumeric = /^(?=.*\d)(?=.*[a-z])[0-9a-z]*$/;
 	
-function login(){
+    function login(){
 	loginClickCheck = 1;
 	var loginId = $("#loginId").val();
 	var loginPwd = $("#pwd").val();
@@ -60,51 +60,50 @@ function login(){
 		
 	switch(error){
 	case 0:
-		if(!alphanumeric.test(loginId) || !alphanumeric.test(loginPwd)){
-			$('.errorValid-off').attr('class','errorValid-on');
-			$('#loginId').focus();
-			return;
-		}else{
-			$.ajax({
-				type : 'POST',
-				url:"${pageContext.request.contextPath}/v1/users/login",
-				dataType : "json",
-				contentType : "application/json; charset=utf-8",
-				data : JSON.stringify(loginData),
-				success : function(result){
-					$("#url").val(window.location.href);
-					$("#loginForm").submit();
-					$("#popup").fadeOut();
-				},
-				error : function(result) {
-					// 로그인 실패시 (아이디 또는 비밀번호가 틀린 경우) 
-					$('.errorValid-off').attr('class','errorValid-on');
-				}
-			});
-		}
-		break;
+	    if(!alphanumeric.test(loginId) || !alphanumeric.test(loginPwd)){
+	        $('.errorValid-off').attr('class','errorValid-on');
+		$('#loginId').focus();
+		return;
+	    }else{
+		$.ajax({
+		    type : 'POST',
+		    url:"${pageContext.request.contextPath}/v1/users/login",
+		    dataType : "json",
+		    contentType : "application/json; charset=utf-8",
+		    data : JSON.stringify(loginData),
+		    success : function(result){
+		        $("#url").val(window.location.href);
+		        $("#loginForm").submit();
+			$("#popup").fadeOut();
+		    },
+		    error : function(result) {
+		        // 로그인 실패시 (아이디 또는 비밀번호가 틀린 경우) 
+		        $('.errorValid-off').attr('class','errorValid-on');
+		    }
+		});
+	    }
+	    break;
 	case 1:
-		if(loginId == '' && loginPwd == ''){
-			$('.errorId-off').attr('class','errorId-on');
-			$('.loginId').attr('class','loginId-error');
-			$('.errorPwd-off').attr('class','errorPwd-on');
-			$('.pwd').attr('class', 'pwd-error');
-			$('#loginId').focus();
-			return;
-		}else if(loginId == ''){
-			$('.errorId-off').attr('class','errorId-on');
-			$('.loginId').attr('class','loginId-error');
-			$('#loginId').focus();
-			return;
-		}else if(loginPwd == ''){
-			$('.errorPwd-off').attr('class','errorPwd-on');
-			$('.pwd').attr('class','pwd-error');
-			$('#pwd').focus();
-			return;
-		}
+	    if(loginId == '' && loginPwd == ''){
+		$('.errorId-off').attr('class','errorId-on');
+		$('.loginId').attr('class','loginId-error');
+		$('.errorPwd-off').attr('class','errorPwd-on');
+		$('.pwd').attr('class', 'pwd-error');
+		$('#loginId').focus();
+		return;
+	    }else if(loginId == ''){
+		$('.errorId-off').attr('class','errorId-on');
+		$('.loginId').attr('class','loginId-error');
+		$('#loginId').focus();
+		return;
+	    }else if(loginPwd == ''){
+		$('.errorPwd-off').attr('class','errorPwd-on');
+		$('.pwd').attr('class','pwd-error');
+		$('#pwd').focus();
+		return;
+	    }
 	}	
-}  
-		
+    }  		
 ```
 <br>
 
@@ -124,91 +123,90 @@ function login(){
     * 위배사항 메시지가 안내됩니다.  
   * 유효성 검사 통과 시
     * 에러 메시지와 border 선이 정상화 됩니다.
-<br>
-
+    <br>
 ```
-//by 준영, Validate.js 라이브러리 
-$(document).ready(function () { 
-    var loginId = $("#signupId").val();
-    //영문숫자만
-    jQuery.validator.addMethod("alphanumeric", function (value, element) {
-        return this.optional(element) || /^(?=.*\d)(?=.*[a-z])[0-9a-z]*$/.test(value);
-    });
-    // validate signup form on keyup and submit
-    $('#signupForm').validate({
-        errorPlacement: function(error, element) {
-        	if(element.is(":checkbox")){
-        		element.parent().after(error);
-        	}else{
-        		element.after(error);
-        	}
-        },
-    	rules: {
-            loginId:{
-            	required:true, 
-            	minlength:5, 
-            	maxlength:10, 
-            	alphanumeric: true,
-	        remote : {
-		    url : '${pageContext.request.contextPath }/v1/signup'+loginId,
-		    type : "get"
-	        }
+    //by 준영, Validate.js 라이브러리 
+    $(document).ready(function () { 
+        var loginId = $("#signupId").val();
+        //영문숫자만
+        jQuery.validator.addMethod("alphanumeric", function (value, element) {
+            return this.optional(element) || /^(?=.*\d)(?=.*[a-z])[0-9a-z]*$/.test(value);
+        });
+        // validate signup form on keyup and submit
+        $('#signupForm').validate({
+            errorPlacement: function(error, element) {
+        	    if(element.is(":checkbox")){
+        		    element.parent().after(error);
+        	    }else{
+        		    element.after(error);
+        	    }
             },
-            pwd: {required:true, minlength:5, maxlength:10, alphanumeric: true},
-            pwd2: {required:true, equalTo:'#signupPwd'},               
-            email: {required:true, email:true},
-            chk_care: 'required',
-            terms: 'required'
-        },
-        messages: {
-            loginId: {
-                 required:"필수 입력 항목입니다.",
-                 minlength: "최소 5자 이상 입력해 주세요.",
-                 maxlength: "최대 10자 이내로 입력해 주세요.",
-                 alphanumeric: "영문 소문자와 숫자 조합으로만 입력해 주세요.",
-                 remote : "이미 존재하는 아이디 입니다."
-                 },
-            pwd:{
-            	required: "필수 입력 항목입니다.",
-            	minlength: "최소 5자 이상 입력해 주세요.",
-                maxlength: "최대 10자 이내로 입력해 주세요.",
-                alphanumeric: "영문 소문자와 숫자 조합으로만 입력해 주세요."
+    	    rules: {
+                loginId:{
+            	    required:true, 
+            	    minlength:5, 
+            	    maxlength:10, 
+            	    alphanumeric: true,
+	            remote : {
+		        url : '${pageContext.request.contextPath }/v1/signup'+loginId,
+		        type : "get"
+	            }
+                },
+                pwd: {required:true, minlength:5, maxlength:10, alphanumeric: true},
+                pwd2: {required:true, equalTo:'#signupPwd'},               
+                email: {required:true, email:true},
+                chk_care: 'required',
+                terms: 'required'
             },
-            pwd2: {
-                required: "필수 입력 항목입니다.",
-                equalTo: "암호를 다시 확인하세요" 
+            messages: {
+                loginId: {
+                     required:"필수 입력 항목입니다.",
+                     minlength: "최소 5자 이상 입력해 주세요.",
+                     maxlength: "최대 10자 이내로 입력해 주세요.",
+                     alphanumeric: "영문 소문자와 숫자 조합으로만 입력해 주세요.",
+                     remote : "이미 존재하는 아이디 입니다."
+                     },
+                pwd:{
+            	    required: "필수 입력 항목입니다.",
+            	    minlength: "최소 5자 이상 입력해 주세요.",
+                    maxlength: "최대 10자 이내로 입력해 주세요.",
+                    alphanumeric: "영문 소문자와 숫자 조합으로만 입력해 주세요."
                 },
-            email: {
-                required:"필수 입력 항목입니다.",
-                email: "이메일 형식으로 입력해 주세요."
-                },
-            chk_care: "필수 입력 항목",
-            terms: "※&nbsp;이용약관에 동의해 주세요."
-        },
-        submitHandler: function (frm){
-           	var care = $('input:checkbox[name="care"]:checked');
-           	if (!care) {
+                pwd2: {
+                    required: "필수 입력 항목입니다.",
+                    equalTo: "암호를 다시 확인하세요" 
+                    },
+                email: {
+                    required:"필수 입력 항목입니다.",
+                    email: "이메일 형식으로 입력해 주세요."
+                    },
+                chk_care: "필수 입력 항목",
+                terms: "※&nbsp;이용약관에 동의해 주세요."
+            },
+            submitHandler: function (frm){
+           	    var care = $('input:checkbox[name="care"]:checked');
+           	    if (!care) {
            		alert("관심사를 한가지 이상 선택해 주세요.");
            		return;
-           	}
-           	var careList = '';
+           	    }
+           	    var careList = '';
            	
-           	for(var i=0; i<care.length; i++) {
+           	    for(var i=0; i<care.length; i++) {
            		if(i == care.length-1) {
-           			careList += care[i].value;
+           	            careList += care[i].value;
            		} else {
-           			careList += care[i].value + ",";
+           		    careList += care[i].value + ",";
            		}
-           	}
+           	    }
            	
-           	var data = {
+           	    var data = {
            		loginId : $("#signupId").val(),
            		pwd : $("#signupPwd").val(),
            		email : $("#email").val(),
            		care : careList 
-           	};
+           	    };
            		
-           	$.ajax({
+           	    $.ajax({
            		url:"${pageContext.request.contextPath }/v1/user",
            		method:"post",
            		dataType : "json",
@@ -216,22 +214,19 @@ $(document).ready(function () {
            		data : JSON.stringify(data),
            		success:function(data) {
 	            	frm.submit();
-           			alert("회원가입이 완료 되었습니다.");
-           			location.href = "http:/booking/";
+           	            alert("회원가입이 완료 되었습니다.");
+           		    location.href = "http:/booking/";
            		},
-           		error : function(data) {
-           			
+           		error : function(data) {	
            		}
-           	});
-        },
-        success: function(e){
-           
-        }
-        
+           	    });
+                },
+            success: function(e){
+            }
+        });
     });
-    
-});
 ```
+    
 <br>
 
 # 4. 전체 도서 페이지
@@ -251,6 +246,7 @@ $(document).ready(function () {
   * Top 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 정렬
     * 각 탭별로 인피니트 스크롤 페이징 기능
 <br>
+
     ```
     $(window).on("scroll", function(){
         if (scrollCount <= 3) {
