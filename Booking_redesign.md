@@ -504,12 +504,18 @@ if(로그인 한 경우){
 <table>
     <tr>
         <td align="center">
-        활동 정보
+        상단 활동바
+        </td>
+        <td align="center">
+        주문 내역
         </td>
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+            <img width="800" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178112967-54e6aa0b-0262-486c-8a79-3d20fb47071a.gif">
+        </td>
+        <td>
+            <img width="800" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178113863-45d5fca1-f25f-4cbc-96bf-fe0accb12d2e.gif">
         </td>
     </tr>
 </table>
