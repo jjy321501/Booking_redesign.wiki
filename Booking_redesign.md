@@ -512,10 +512,10 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img width="950" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178112967-54e6aa0b-0262-486c-8a79-3d20fb47071a.gif">
+            <img width="1000" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178112967-54e6aa0b-0262-486c-8a79-3d20fb47071a.gif">
         </td>
         <td>
-            <img width="950" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178113863-45d5fca1-f25f-4cbc-96bf-fe0accb12d2e.gif">
+            <img width="1000" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178113863-45d5fca1-f25f-4cbc-96bf-fe0accb12d2e.gif">
         </td>
     </tr>
 </table>
