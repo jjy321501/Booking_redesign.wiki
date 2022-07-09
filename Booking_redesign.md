@@ -703,7 +703,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img width="700" alt="image" src="https://user-images.githubusercontent.com/72749783/178116302-b6c18333-01ef-434a-8592-ab1a28dabf37.gif">
+            <img width="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178116302-b6c18333-01ef-434a-8592-ab1a28dabf37.gif">
         </td>
     </tr>
 </table>
