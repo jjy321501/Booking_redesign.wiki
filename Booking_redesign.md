@@ -512,10 +512,10 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img width="1000" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178112967-54e6aa0b-0262-486c-8a79-3d20fb47071a.gif">
+            <img width="900" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178112967-54e6aa0b-0262-486c-8a79-3d20fb47071a.gif">
         </td>
         <td>
-            <img width="1000" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178113863-45d5fca1-f25f-4cbc-96bf-fe0accb12d2e.gif">
+            <img width="900" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178113863-45d5fca1-f25f-4cbc-96bf-fe0accb12d2e.gif">
         </td>
     </tr>
 </table>
@@ -531,12 +531,24 @@ if(로그인 한 경우){
 <table>
     <tr>
         <td align="center">
-        계정 관리
+        수량 변경
+        </td>
+        <td align="center">
+        상품 삭제
+        </td>
+        <td align="center">
+        선택 삭제
         </td>
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178044228-4de44809-1208-409e-80b4-820a72e9706e.gif">
+            <img width="900" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178115898-0e83e7d0-052a-48d0-8b02-598895f22387.gif">
+        </td>
+        <td>
+            <img width="900" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178115906-e24c831c-29b7-49aa-b415-8b7a495f031c.gif">
+        </td>
+        <td>
+            <img width="900" height="500" alt="image" src="https://user-images.githubusercontent.com/72749783/178115910-b302b76b-6e30-4489-88e9-b67843ef54bb.gif">
         </td>
     </tr>
 </table>
