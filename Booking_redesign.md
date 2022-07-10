@@ -533,71 +533,110 @@ if(로그인 한 경우){
       * pickadate.js 라이브러리를 활용한 기간별 조회 기능
 <br>
 
-## 7.2. 계정 관리
+## 7.2. 계정정보 수정
 <table>
     <tr>
         <td align="center">
         계정정보 수정
         </td>
-        <td align="center">
-        비밀번호 수정
-        </td>
-        <td align="center">
-        최근 검색기록
-        </td>
-    </tr>
-    <tr>      
-        <td width="23%">
-            <img alt="image" src="https://user-images.githubusercontent.com/72749783/178116146-fbdf0298-18ae-4f5b-83dd-b9be55e396bf.gif">
-        </td>
-        <td width="30%">
-            <img alt="image" src="https://user-images.githubusercontent.com/72749783/178116152-3c5c933d-57ac-4f64-8229-6e45bbf51276.gif">
-        </td>
-        <td width="47%">
-            <img height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178116170-5495d155-57a5-45b4-9342-ee9664afdda7.gif">
-        </td>
-    </tr>
-</table>
-
-  * 계정정보 수정 / 비밀번호 수정 / 최근 검색 기록 관리
-    * 계정정보 수정
-      * 프로필 이미지를 변경할 수 있다.
-      * 이메일을 수정할 수 있다.
-      * 관심사를 수정할 수 있다.
-    * 비밀번호 수정
-      * validate.js 를 이용한 비밀번호 수정 유효성 검사
-    * 최근 검색 기록
-      * 최근 검색어를 삭제할 수 있다.
-<br>
-
-# 8. 북카트
-<table>
-    <tr>
-        <td align="center">
-        수량 변경
-        </td>
-        <td align="center">
-        상품 삭제
-        </td>
-        <td align="center">
-        선택 삭제
-        </td>
     </tr>
     <tr>      
         <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178115898-0e83e7d0-052a-48d0-8b02-598895f22387.gif">
-        </td>
-        <td>
-            <img  alt="image" src="https://user-images.githubusercontent.com/72749783/178115906-e24c831c-29b7-49aa-b415-8b7a495f031c.gif">
-        </td>
-        <td>
-            <img alt="image" src="https://user-images.githubusercontent.com/72749783/178115910-b302b76b-6e30-4489-88e9-b67843ef54bb.gif">
+            <img width="400" height="600" alt="image" src="https://user-images.githubusercontent.com/72749783/178116146-fbdf0298-18ae-4f5b-83dd-b9be55e396bf.gif">
         </td>
     </tr>
 </table>
  
-## 8.1. 상품 관리
-  * 수량 변경
+  * 프로필 이미지를 변경할 수 있다.
+  * 이메일을 수정할 수 있다.
+    * 정규표현식을 이용하여 이메일 형식을 검증할 수 있다.  
+  * 관심사를 수정할 수 있다.
+    * 최대 3가지의 관심사만 선택할 수 있도록 제한을 두었습니다.
+    ```
+    function CountChecked(obj){
+        var care = $('input[name=care]:checked').length;
+        if( care >= 3 ) {
+            console.log(care);
+            $('[name="care"]:not(:checked)').attr("disabled", "disabled");
+        }else if( care < 3 ) {
+            $('input[name=care]').removeAttr("disabled");
+        }
+    }
+    ```
+
+
+## 7.3. 비밀번호 수정
+<table>
+    <tr>
+        <td align="center">
+        비밀번호 수정
+        </td>
+    </tr>
+    <tr>      
+        <td>
+             <img width="400" height="450" alt="image" src="https://user-images.githubusercontent.com/72749783/178116152-3c5c933d-57ac-4f64-8229-6e45bbf51276.gif">
+        </td>
+    </tr>
+</table>
+  
+  * 이전 비밀번호와 동일한 경우 요소에 클래스 부여
+  ```
+  //by 준영, 새 패스워드는 현재 패스워드 그대로 안되게 하는 코드
+	$("#newPwd").keyup(function(){
+		var pwd_validate = document.querySelector('label[for=currentPwd]').textContent;
+		var newPwd_validate = document.querySelector('.prevPwd');
+		var currentPwd = $('#currentPwd').val();
+		var newPwd = $('#newPwd').val();
+		if( pwd_validate == ''){
+			if( (currentPwd == newPwd) == true ){
+				newPwd_validate.style.display='block';		
+				$('.input-newPwd').addClass('input-newPwd-error');
+				document.querySelector('.pwd-updateformBtn').setAttribute('type','button');
+			}else if((currentPwd == newPwd) == false){
+				newPwd_validate.style.display='none';
+				$('.input-newPwd').removeClass('input-newPwd-error');
+				document.querySelector('.pwd-updateformBtn').setAttribute('type','submit');
+			}
+		}
+	})
+  ```
+  * validate.js 를 이용한 비밀번호 수정 유효성 검사
+ 
+## 7.4. 최근 검색 기록
+<table>
+    <tr>
+        <td align="center">
+        최근 검색 기록
+        </td>
+    </tr>
+    <tr>      
+        <td>
+              <img width="650" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178116170-5495d155-57a5-45b4-9342-ee9664afdda7.gif">
+        </td>
+    </tr>
+</table>
+<br>
+    
+  * 최근 검색 기록을 관리할 수 있다.
+
+<br>
+
+# 8. 북카트
+     
+## 8.1. 상품 수량 변경
+<table>
+    <tr>
+        <td align="center">
+        상품 수량 변경
+        </td>
+    </tr>
+    <tr>      
+        <td>
+              <img width="650" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178115898-0e83e7d0-052a-48d0-8b02-598895f22387.gif">
+        </td>
+    </tr>
+</table>
+
     * 클릭한 증가, 감소 버튼 인접한 input 요소의 val() 값을 조절합니다. 
     <br>
 
@@ -631,8 +670,22 @@ if(로그인 한 경우){
     });
     ```
 
-  * 상품 삭제
-    * 해당 열의 상품을 삭제합니다.
+
+## 8.2. 상품 삭제
+<table>
+    <tr>
+        <td align="center">
+        상품 삭제
+        </td>
+    </tr>
+    <tr>      
+        <td>
+            <img width="650" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178115906-e24c831c-29b7-49aa-b415-8b7a495f031c.gif">
+        </td>
+    </tr>
+</table>
+
+  * 해당 열의 상품을 삭제합니다.
     <br>
 
     ```
@@ -651,9 +704,22 @@ if(로그인 한 경우){
     }
     ```
 
-  * 선택 삭제
-    * 북카트 내 상품을 전체 선택, 삭제할 수 있습니다.
-    * 체크박스로 선택상품만 삭제할 수 있습니다. <br>
+## 8.2. 선택 삭제
+<table>
+    <tr>
+        <td align="center">
+        상품 선택 삭제
+        </td>
+    </tr>
+    <tr>      
+        <td>
+              <img width="650" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178115910-b302b76b-6e30-4489-88e9-b67843ef54bb.gif">
+        </td>
+    </tr>
+</table>
+
+ * 북카트 내 상품을 전체 선택, 삭제할 수 있습니다.
+ * 체크박스로 선택상품만 삭제할 수 있습니다. <br>
 
     ```
     //by준영, 체크박스 전체선택,전체해제 기능_210307
@@ -714,6 +780,8 @@ if(로그인 한 경우){
 </table>
 
 ## 9.1 서점 검색
+  * 카카오 맵 API를 활용한 서점 검색 폼입니다.
+     * Local 과 Keyword에 기반하여 서점을 검색해냅니다. 
   * 지역별 서점 검색
     * 지역을 선택해서 서점을 찾을수 있습니다.
   * 브랜드별 서점 검색
