@@ -547,13 +547,13 @@ if(로그인 한 경우){
         </td>
     </tr>
     <tr>      
-        <td width="34%">
-            <img height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178116146-fbdf0298-18ae-4f5b-83dd-b9be55e396bf.gif">
+        <td width="23%">
+            <img alt="image" src="https://user-images.githubusercontent.com/72749783/178116146-fbdf0298-18ae-4f5b-83dd-b9be55e396bf.gif">
         </td>
         <td width="30%">
             <img alt="image" src="https://user-images.githubusercontent.com/72749783/178116152-3c5c933d-57ac-4f64-8229-6e45bbf51276.gif">
         </td>
-        <td width="36%">
+        <td width="47%">
             <img height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178116170-5495d155-57a5-45b4-9342-ee9664afdda7.gif">
         </td>
     </tr>
