@@ -325,7 +325,7 @@ if(로그인 한 경우){
   * 별점 평점 기능
   * 리뷰 수 기능
   * 장바구니 담기, 바로 구매 기능
-  * Top 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 정렬
+  * Top 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 분류
     * 각 탭별로 인피니트 스크롤 페이징 기능 <br>
     ```
         $(window).on("scroll", function(){
@@ -351,6 +351,25 @@ if(로그인 한 경우){
             }
         });	
      ```
+  * TOP 버튼 기능
+    * 페이지 상단으로 갈 때 한번에 올리는 기능
+    ```
+        //by준영, 맨위로 가기 버튼
+        $(document).ready(function(){
+            $(window).scroll(function(){
+                // top button controll
+                if ($(this).scrollTop() > 500) {
+                    $('#topButton').fadeIn();
+	        } else {
+	            $('#topButton').fadeOut();
+                }
+            });
+
+            $("#topButtonImg").click(function(){
+                $('html, body').animate({scrollTop:0}, '300');
+            });
+        });
+    ```
 <br>
 
 # 6. 도서 리뷰 페이지
