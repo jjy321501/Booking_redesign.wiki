@@ -638,7 +638,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-              <img width="700" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178115898-0e83e7d0-052a-48d0-8b02-598895f22387.gif">
+              <img width="650" height="450" alt="image" src="https://user-images.githubusercontent.com/72749783/178115898-0e83e7d0-052a-48d0-8b02-598895f22387.gif">
         </td>
     </tr>
 </table>
@@ -686,7 +686,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-            <img width="700" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178115906-e24c831c-29b7-49aa-b415-8b7a495f031c.gif">
+            <img width="650" height="450" alt="image" src="https://user-images.githubusercontent.com/72749783/178115906-e24c831c-29b7-49aa-b415-8b7a495f031c.gif">
         </td>
     </tr>
 </table>
@@ -718,7 +718,7 @@ if(로그인 한 경우){
     </tr>
     <tr>      
         <td>
-              <img width="700" height="400" alt="image" src="https://user-images.githubusercontent.com/72749783/178115910-b302b76b-6e30-4489-88e9-b67843ef54bb.gif">
+              <img width="650" height="450" alt="image" src="https://user-images.githubusercontent.com/72749783/178115910-b302b76b-6e30-4489-88e9-b67843ef54bb.gif">
         </td>
     </tr>
 </table>
