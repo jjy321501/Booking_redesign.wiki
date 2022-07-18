@@ -329,30 +329,30 @@ if(로그인 한 경우){
     * 각 탭별로 인피니트 스크롤 페이징 기능
 <br>
 
-```
-    $(window).on("scroll", function(){
-        if (scrollCount <= 3) {
-            //위쪽으로 스크롤된 길이 구하기
-            var scrollTop=$(window).scrollTop();
-            //window 의 높이
-            var windowHeight=$(window).height();
-            //document(문서)의 높이
-            var documentHeight=$(document).height();
-            //바닥까지 스크롤 되었는지 여부
-            var isBottom = scrollTop + windowHeight >= documentHeight;
-            if(isBottom){//만일 바닥까지 스크롤 했다면...
-            $('.load-more').attr('class','load-more-on');	
-                setTimeout(() => {
-                    scrollCount++;
-                    topBestSeller(start+(10*scrollCount));
-                    $('.load-more-on').attr('class','load-more');
-                }, 100);
+    ```
+        $(window).on("scroll", function(){
+            if (scrollCount <= 3) {
+                //위쪽으로 스크롤된 길이 구하기
+                var scrollTop=$(window).scrollTop();
+                //window 의 높이
+                var windowHeight=$(window).height();
+                //document(문서)의 높이
+                var documentHeight=$(document).height();
+                //바닥까지 스크롤 되었는지 여부
+                var isBottom = scrollTop + windowHeight >= documentHeight;
+                if(isBottom){//만일 바닥까지 스크롤 했다면...
+                $('.load-more').attr('class','load-more-on');	
+                    setTimeout(() => {
+                        scrollCount++;
+                        topBestSeller(start+(10*scrollCount));
+                        $('.load-more-on').attr('class','load-more');
+                    }, 100);
+                }
+            }else{
+                $('.load-more').hide();
             }
-        }else{
-            $('.load-more').hide();
-        }
-    });	
- ```
+        });	
+     ```
 <br>
 
 # 6. 도서 리뷰 페이지
