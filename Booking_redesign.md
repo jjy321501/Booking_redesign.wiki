@@ -16,7 +16,7 @@
     
 * <U>**최근 검색어**</U> 와 <U>**관심사**</U>를 기반으로한 도서 추천 캐러셀
 
-```ts
+```js
 // 캐러셀 로직
 
 if(로그인 한 경우){
@@ -46,7 +46,7 @@ if(로그인 한 경우){
 
  *  <U>**관심사**</U>를 기반으로한 맞춤 도서 추천 버튼
 
-```ts
+```js
 // Booking 로직 
 
 if(로그인 한 경우){
@@ -79,9 +79,10 @@ if(로그인 한 경우){
 
   * 모달 바깥영역을 클릭하면 창이 닫힙니다.
   * ```정규표현식에 위배시```
-    * Error 메시지가 숨겨진 요소에 <U>**클래스를 부여하는 방식**</U> 으로 유효성검사 결과를 드러냅니다.
+    * Error 메시지가 숨겨진 요소에 <U>**클래스를 부여하는 방식**</U> 으로 유효성검사 결과를 드러냅니다. 
+    <br>
 
-    ```ts
+    ```js
     //by 준영, 로그인버튼 클릭시 유효성체크 및 제출
     var loginClickCheck = 0;
 
@@ -301,10 +302,11 @@ if(로그인 한 경우){
 
   * 네이버 책 API 에서 제공하는 대분류 25가지 및 소분류로 구분지은 기능
   * 인기도서 / 최신도서 / 추천도서 기능
-    * 판매량 순 정렬
-    * 출간일 순 정렬
-    * 유사도 순 정렬
-<br>
+      * 판매량 순 정렬
+      * 출간일 순 정렬
+      * 유사도 순 정렬
+    
+    <br>
 
 # 5. 베스트셀러 페이지
 
@@ -326,7 +328,9 @@ if(로그인 한 경우){
   * 리뷰 수 기능
   * 장바구니 담기, 바로 구매 기능
   * Top 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 분류
-    * 각 탭별로 인피니트 스크롤 페이징 기능 <br>
+    * 각 탭별로 인피니트 스크롤 페이징 기능 
+    <br>
+
     ```ts
     $(window).on("scroll", function(){
         if (scrollCount <= 3) {
@@ -353,6 +357,8 @@ if(로그인 한 경우){
     ```
   * TOP 버튼 기능
     * 페이지 상단으로 갈 때 한번에 올리는 기능
+    <br>
+    
     ```js
     //by준영, 맨위로 가기 버튼
     $(document).ready(function(){
@@ -415,7 +421,8 @@ if(로그인 한 경우){
 
   * 책 검색 ( 팝업 방식의 책 검색창 ) 
     * 책 선택(클릭) 시 제목과 isbn 정보를 가지고 부모창으로 들고온다. <br>
-    
+    <br>    
+
     ```js
     //by 준영, 책 선택 및 팝업닫기
     $('.move').on('click', function(e){
@@ -451,7 +458,8 @@ if(로그인 한 경우){
     ```
 
   * 작성 필수 요소 유효성 검사
-    * Validate.js 라이브러리 활용한 Form 제출 막기 <br>
+    * Validate.js 라이브러리 활용한 Form 제출 막기 
+    <br>    
 
     ```js
     //by 준영, Validate.js 라이브러리 
@@ -571,6 +579,7 @@ if(로그인 한 경우){
     * 정규표현식을 이용하여 이메일 형식을 검증할 수 있다.  
   * 관심사를 수정할 수 있다.
     * <U>**최대 3가지 관심사**</U>만 선택할 수 있도록 제한을 두었습니다.
+    <br>
 
     ```js
     function CountChecked(obj){
@@ -601,6 +610,8 @@ if(로그인 한 경우){
   
   * ```이전 비밀번호와 동일한 경우``` 
     * 숨겨진 Error 메시지가 담긴 요소에 <U>**클래스 부여하는 방식**</U>으로 유효성 검사를 할 수 있습니다.
+    <br>
+
     ```js
     //by 준영, 새 패스워드는 현재 패스워드 그대로 안되게 하는 코드
     $("#newPwd").keyup(function(){
@@ -660,35 +671,35 @@ if(로그인 한 경우){
 
   * 클릭한 증가, 감소 버튼 인접한 input 요소의 val 값을 조절합니다. <br>
 
-    ```js
-    //by준영 수량 +- 기능_210311-----------------------------
-    $('.plus').click(function(){ 
-        //증가버튼에 인접한 input type="number" 선택
-        var  $input = $(this).parent().find("input[type=number]");
-        //현재 숫자값
-        var currentNumber = parseInt( $input.val() );
-        if(currentNumber >= 100){
-            currentNumber;
-        }else{
-            currentNumber++;//1 증가 시키기
-            //증가 시킨값 다시 넣어주기
-            $input.val( currentNumber );
-        }
-    });
-    $('.minus').click(function(){ 
-        //감소버튼에 인접한 input type="number" 선택
-        var  $input = $(this).parent().find("input[type=number]");
-        //현재 숫자값
-        var currentNumber = parseInt( $input.val() );
-        if(currentNumber <= 1){
-            currentNumber;
-        }else{
-            currentNumber--;//1 감소시키기
-            //감소 시킨값 다시 넣어주기
-            $input.val( currentNumber );
-        }
-    });
-    ```
+  ```js
+  //by준영 수량 +- 기능_210311-----------------------------
+  $('.plus').click(function(){ 
+      //증가버튼에 인접한 input type="number" 선택
+      var  $input = $(this).parent().find("input[type=number]");
+      //현재 숫자값
+      var currentNumber = parseInt( $input.val() );
+      if(currentNumber >= 100){
+          currentNumber;
+      }else{
+          currentNumber++;//1 증가 시키기
+          //증가 시킨값 다시 넣어주기
+          $input.val( currentNumber );
+      }
+  });
+  $('.minus').click(function(){ 
+      //감소버튼에 인접한 input type="number" 선택
+      var  $input = $(this).parent().find("input[type=number]");
+      //현재 숫자값
+      var currentNumber = parseInt( $input.val() );
+      if(currentNumber <= 1){
+          currentNumber;
+      }else{
+          currentNumber--;//1 감소시키기
+          //감소 시킨값 다시 넣어주기
+          $input.val( currentNumber );
+      }
+  });
+  ```
 
  
 
@@ -708,21 +719,21 @@ if(로그인 한 경우){
 
   * 해당 열의 상품을 삭제합니다. <br>
 
-    ```js
-    function deleteCart(cartId){
-	var deleteConfirm = confirm("해당 책을 삭제 하시겠습니까?");
-	if(deleteConfirm == true) {
-	    $.ajax({
-	        url:"${pageContext.request.contextPath}/v1/user/${sessionScope.id}/cart/"+cartId,
-	        method:"delete",
-	    }).done(function(response){
-		location.reload();
-	    });
-	} else {
-	    return false;
-        }
-    }
-    ```
+  ```js
+  function deleteCart(cartId){
+      var deleteConfirm = confirm("해당 책을 삭제 하시겠습니까?");	
+      if(deleteConfirm == true) {
+          $.ajax({
+	      url:"${pageContext.request.contextPath}/v1/user/${sessionScope.id}/cart/"+cartId,
+	      method:"delete",
+	  }).done(function(response){
+	      location.reload();
+	  });
+      } else {
+	  return false;
+      }
+  }
+  ```
 
 ## 8.2. 선택 삭제
 <table>
@@ -739,49 +750,49 @@ if(로그인 한 경우){
 </table>
 
  * 북카트 내 상품을 선택하여 삭제할 수 있습니다.
- * 상품을 전체선택 후, 일괄 삭제할 수 있습니다. <br>
+ * 상품을 전체선택 후, 일괄 삭제할 수 있습니다. 
 
-    ```js
-    //by준영, 체크박스 전체선택,전체해제 기능_210307
-    $("#allCheck").click(function(){
-        var chk = $("#allCheck").prop("checked");
-        if(chk) {
-            $(".chBox").prop("checked", true);
-        } else {
-            $(".chBox").prop("checked", false);
-        }
-    });
-    //by준영, 체크박스 선택한 값을 읽어서 삭제한는 ajax로직_210311
-    function deleteChk(){
-        var valueArr = new Array();
-        var list =$("input[name='chBox']");
-        for(var i=0; i< list.length; i++){
-            if(list[i].checked){//선택되어 있으면 배열에 값을 저장
-                valueArr.push(list[i].value);	
-            }
-        }
-        if(valueArr.length == 0){
-            alert("선택된 항목이 없습니다.");
-        }else{
-            var chk = confirm("정말 삭제하시겠습니까");
-            for(var j=0; j<valueArr.length; j++) {
-                $.ajax({
-                    url:"${pageContext.request.contextPath }/v1/user/${sessionScope.id}/cart/"+valueArr[j],
-                    type:'delete',
-                    traditional :true,
-                    data:{'valueArr' : valueArr},
-                    success:function(){
-                        if(chk && j == valueArr.length){
-                            location.replace("${pageContext.request.contextPath }/user/${sessionScope.id}/cart");
-                        }else{
-                            return false;
-                        }
-                    }
-                })
-            }				
-        }
-    }
-    ```
+  ```js
+  //by준영, 체크박스 전체선택,전체해제 기능_210307
+  $("#allCheck").click(function(){
+      var chk = $("#allCheck").prop("checked");
+      if(chk) {
+          $(".chBox").prop("checked", true);
+      } else {
+          $(".chBox").prop("checked", false);
+      }
+  });
+  //by준영, 체크박스 선택한 값을 읽어서 삭제한는 ajax로직_210311
+  function deleteChk(){
+      var valueArr = new Array();
+      var list =$("input[name='chBox']");
+      for(var i=0; i< list.length; i++){
+          if(list[i].checked){ //선택되어 있으면 배열에 값을 저장
+              valueArr.push(list[i].value);	
+          }
+      }
+      if(valueArr.length == 0){
+          alert("선택된 항목이 없습니다.");
+      }else{
+          var chk = confirm("정말 삭제하시겠습니까");
+          for(var j=0; j<valueArr.length; j++) {
+              $.ajax({
+                  url:"${pageContext.request.contextPath }/v1/user/${sessionScope.id}/cart/"+valueArr[j],
+                  type:'delete',
+                  traditional :true,
+                  data:{'valueArr' : valueArr},
+                  success:function(){
+                      if(chk && j == valueArr.length){
+                          location.replace("${pageContext.request.contextPath }/user/${sessionScope.id}/cart");
+                      }else{
+                          return false;
+                      }
+                  }
+              })
+          }				
+      }
+  }
+  ```
  
 <br>
 
