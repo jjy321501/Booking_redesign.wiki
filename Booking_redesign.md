@@ -16,7 +16,7 @@
     
 * <U>**최근 검색어**</U> 와 <U>**관심사**</U>를 기반으로한 도서 추천 캐러셀
 
-```
+```ts
 // 캐러셀 로직
 
 if(로그인 한 경우){
@@ -46,7 +46,7 @@ if(로그인 한 경우){
 
  *  <U>**관심사**</U>를 기반으로한 맞춤 도서 추천 버튼
 
-```
+```ts
 // Booking 로직 
 
 if(로그인 한 경우){
@@ -80,9 +80,8 @@ if(로그인 한 경우){
   * 모달 바깥영역을 클릭하면 창이 닫힙니다.
   * ```정규표현식에 위배시```
     * Error 메시지가 숨겨진 요소에 <U>**클래스를 부여하는 방식**</U> 으로 유효성검사 결과를 드러냅니다.
-<br>
 
-```
+    ```ts
     //by 준영, 로그인버튼 클릭시 유효성체크 및 제출
     var loginClickCheck = 0;
 
@@ -99,52 +98,52 @@ if(로그인 한 경우){
 	var loginData = {loginId : loginId, pwd : loginPwd};
 		
 	switch(error){
-	case 0:
-	    if(!alphanumeric.test(loginId) || !alphanumeric.test(loginPwd)){
-	        $('.errorValid-off').attr('class','errorValid-on');
-		$('#loginId').focus();
-		return;
-	    }else{
-		$.ajax({
-		    type : 'POST',
-		    url:"${pageContext.request.contextPath}/v1/users/login",
-		    dataType : "json",
-		    contentType : "application/json; charset=utf-8",
-		    data : JSON.stringify(loginData),
-		    success : function(result){
-		        $("#url").val(window.location.href);
-		        $("#loginForm").submit();
-			$("#popup").fadeOut();
-		    },
-		    error : function(result) {
-		        // 로그인 실패시 (아이디 또는 비밀번호가 틀린 경우) 
-		        $('.errorValid-off').attr('class','errorValid-on');
-		    }
-		});
-	    }
-	    break;
-	case 1:
-	    if(loginId == '' && loginPwd == ''){
-		$('.errorId-off').attr('class','errorId-on');
-		$('.loginId').attr('class','loginId-error');
-		$('.errorPwd-off').attr('class','errorPwd-on');
-		$('.pwd').attr('class', 'pwd-error');
-		$('#loginId').focus();
-		return;
-	    }else if(loginId == ''){
-		$('.errorId-off').attr('class','errorId-on');
-		$('.loginId').attr('class','loginId-error');
-		$('#loginId').focus();
-		return;
-	    }else if(loginPwd == ''){
-		$('.errorPwd-off').attr('class','errorPwd-on');
-		$('.pwd').attr('class','pwd-error');
-		$('#pwd').focus();
-		return;
-	    }
-	}	
+	    case 0:
+	        if(!alphanumeric.test(loginId) || !alphanumeric.test(loginPwd)){
+	            $('.errorValid-off').attr('class','errorValid-on');
+		    $('#loginId').focus();
+		    return;
+	        }else{
+		    $.ajax({
+		        type : 'POST',
+		        url:"${pageContext.request.contextPath}/v1/users/login",
+		        dataType : "json",
+		        contentType : "application/json; charset=utf-8",
+		        data : JSON.stringify(loginData),
+		        success : function(result){
+		            $("#url").val(window.location.href);
+		            $("#loginForm").submit();
+			    $("#popup").fadeOut();
+		        },
+		        error : function(result) {
+		            // 로그인 실패시 (아이디 또는 비밀번호가 틀린 경우) 
+		            $('.errorValid-off').attr('class','errorValid-on');
+		        }
+		    });
+	        }
+	        break;
+	    case 1:
+	        if(loginId == '' && loginPwd == ''){
+		    $('.errorId-off').attr('class','errorId-on');
+		    $('.loginId').attr('class','loginId-error');
+		    $('.errorPwd-off').attr('class','errorPwd-on');
+		    $('.pwd').attr('class', 'pwd-error');
+		    $('#loginId').focus();
+		    return;
+	        }else if(loginId == ''){
+		    $('.errorId-off').attr('class','errorId-on');
+		    $('.loginId').attr('class','loginId-error');
+		    $('#loginId').focus();
+		    return;
+	        }else if(loginPwd == ''){
+		    $('.errorPwd-off').attr('class','errorPwd-on');
+		    $('.pwd').attr('class','pwd-error');
+		    $('#pwd').focus();
+		    return;
+	        }
+        }	
     }  		
-```
+    ```
 <br>
 
 ## 2.2. 테스터 로그인 기능
@@ -178,7 +177,8 @@ if(로그인 한 경우){
   * ```유효성 검사 통과 시```
     * 에러 메시지와 border 선이 정상화 됩니다.
     <br>
-```
+
+    ```ts
     //by 준영, Validate.js 라이브러리 
     $(document).ready(function () { 
         var loginId = $("#signupId").val();
@@ -279,7 +279,7 @@ if(로그인 한 경우){
             }
         });
     });
-```
+    ```
     
 <br>
 
@@ -327,48 +327,48 @@ if(로그인 한 경우){
   * 장바구니 담기, 바로 구매 기능
   * Top 1 ~ 50 / 51 ~ 100 / 101 ~ 150 / 151 ~ 200 위 분류
     * 각 탭별로 인피니트 스크롤 페이징 기능 <br>
-    ```
-        $(window).on("scroll", function(){
-            if (scrollCount <= 3) {
-                //위쪽으로 스크롤된 길이 구하기
-                var scrollTop=$(window).scrollTop();
-                //window 의 높이
-                var windowHeight=$(window).height();
-                //document(문서)의 높이
-                var documentHeight=$(document).height();
-                //바닥까지 스크롤 되었는지 여부
-                var isBottom = scrollTop + windowHeight >= documentHeight;
-                if(isBottom){//만일 바닥까지 스크롤 했다면...
-                $('.load-more').attr('class','load-more-on');	
-                    setTimeout(() => {
-                        scrollCount++;
-                        topBestSeller(start+(10*scrollCount));
-                        $('.load-more-on').attr('class','load-more');
-                    }, 100);
-                }
-            }else{
-                $('.load-more').hide();
+    ```ts
+    $(window).on("scroll", function(){
+        if (scrollCount <= 3) {
+            //위쪽으로 스크롤된 길이 구하기
+            var scrollTop=$(window).scrollTop();
+            //window 의 높이
+            var windowHeight=$(window).height();
+            //document(문서)의 높이
+            var documentHeight=$(document).height();
+            //바닥까지 스크롤 되었는지 여부
+            var isBottom = scrollTop + windowHeight >= documentHeight;
+            if(isBottom){//만일 바닥까지 스크롤 했다면...
+            $('.load-more').attr('class','load-more-on');	
+                setTimeout(() => {
+                    scrollCount++;
+                    topBestSeller(start+(10*scrollCount));
+                    $('.load-more-on').attr('class','load-more');
+                }, 100);
             }
-        });	
-     ```
+        }else{
+            $('.load-more').hide();
+        }
+    });	
+    ```
   * TOP 버튼 기능
     * 페이지 상단으로 갈 때 한번에 올리는 기능
-    ```
-        //by준영, 맨위로 가기 버튼
-        $(document).ready(function(){
-            $(window).scroll(function(){
-                // top button controll
-                if ($(this).scrollTop() > 500) {
-                    $('#topButton').fadeIn();
-	        } else {
-	            $('#topButton').fadeOut();
-                }
-            });
-
-            $("#topButtonImg").click(function(){
-                $('html, body').animate({scrollTop:0}, '300');
-            });
+    ```js
+    //by준영, 맨위로 가기 버튼
+    $(document).ready(function(){
+        $(window).scroll(function(){
+            // top button controll
+            if ($(this).scrollTop() > 500) {
+                $('#topButton').fadeIn();
+	    } else {
+	        $('#topButton').fadeOut();
+            }
         });
+
+        $("#topButtonImg").click(function(){
+            $('html, body').animate({scrollTop:0}, '300');
+        });
+    });
     ```
 <br>
 
@@ -416,7 +416,7 @@ if(로그인 한 경우){
   * 책 검색 ( 팝업 방식의 책 검색창 ) 
     * 책 선택(클릭) 시 제목과 isbn 정보를 가지고 부모창으로 들고온다. <br>
     
-    ```
+    ```js
     //by 준영, 책 선택 및 팝업닫기
     $('.move').on('click', function(e){
         e.preventDefault();
@@ -452,9 +452,8 @@ if(로그인 한 경우){
 
   * 작성 필수 요소 유효성 검사
     * Validate.js 라이브러리 활용한 Form 제출 막기 <br>
-<br>
 
-    ```
+    ```js
     //by 준영, Validate.js 라이브러리 
     $(document).ready(function () { 
 		
@@ -572,9 +571,8 @@ if(로그인 한 경우){
     * 정규표현식을 이용하여 이메일 형식을 검증할 수 있다.  
   * 관심사를 수정할 수 있다.
     * <U>**최대 3가지 관심사**</U>만 선택할 수 있도록 제한을 두었습니다.
-<br>
 
-    ```
+    ```js
     function CountChecked(obj){
         var care = $('input[name=care]:checked').length;
         if( care >= 3 ) {
@@ -603,26 +601,26 @@ if(로그인 한 경우){
   
   * ```이전 비밀번호와 동일한 경우``` 
     * 숨겨진 Error 메시지가 담긴 요소에 <U>**클래스 부여하는 방식**</U>으로 유효성 검사를 할 수 있습니다.
-  ```
-  //by 준영, 새 패스워드는 현재 패스워드 그대로 안되게 하는 코드
-	$("#newPwd").keyup(function(){
-		var pwd_validate = document.querySelector('label[for=currentPwd]').textContent;
-		var newPwd_validate = document.querySelector('.prevPwd');
-		var currentPwd = $('#currentPwd').val();
-		var newPwd = $('#newPwd').val();
-		if( pwd_validate == ''){
-			if( (currentPwd == newPwd) == true ){
-				newPwd_validate.style.display='block';		
-				$('.input-newPwd').addClass('input-newPwd-error');
-				document.querySelector('.pwd-updateformBtn').setAttribute('type','button');
-			}else if((currentPwd == newPwd) == false){
-				newPwd_validate.style.display='none';
-				$('.input-newPwd').removeClass('input-newPwd-error');
-				document.querySelector('.pwd-updateformBtn').setAttribute('type','submit');
-			}
-		}
-	})
-  ```
+    ```js
+    //by 준영, 새 패스워드는 현재 패스워드 그대로 안되게 하는 코드
+    $("#newPwd").keyup(function(){
+        var pwd_validate = document.querySelector('label[for=currentPwd]').textContent;
+        var newPwd_validate = document.querySelector('.prevPwd');
+        var currentPwd = $('#currentPwd').val();
+        var newPwd = $('#newPwd').val();
+        if( pwd_validate == ''){
+	    if( (currentPwd == newPwd) == true ){
+	        newPwd_validate.style.display='block';		
+	        $('.input-newPwd').addClass('input-newPwd-error');
+	        document.querySelector('.pwd-updateformBtn').setAttribute('type','button');
+	    }else if((currentPwd == newPwd) == false){
+	        newPwd_validate.style.display='none';
+	        $('.input-newPwd').removeClass('input-newPwd-error');
+	        document.querySelector('.pwd-updateformBtn').setAttribute('type','submit');
+            }
+        }
+    })
+    ```
   * Validate.js 를 이용한 비밀번호 수정 유효성 검사
  
 ## 7.4. 최근 검색 기록
@@ -662,7 +660,7 @@ if(로그인 한 경우){
 
   * 클릭한 증가, 감소 버튼 인접한 input 요소의 val 값을 조절합니다. <br>
 
-    ```
+    ```js
     //by준영 수량 +- 기능_210311-----------------------------
     $('.plus').click(function(){ 
         //증가버튼에 인접한 input type="number" 선택
@@ -710,7 +708,7 @@ if(로그인 한 경우){
 
   * 해당 열의 상품을 삭제합니다. <br>
 
-    ```
+    ```js
     function deleteCart(cartId){
 	var deleteConfirm = confirm("해당 책을 삭제 하시겠습니까?");
 	if(deleteConfirm == true) {
@@ -743,7 +741,7 @@ if(로그인 한 경우){
  * 북카트 내 상품을 선택하여 삭제할 수 있습니다.
  * 상품을 전체선택 후, 일괄 삭제할 수 있습니다. <br>
 
-    ```
+    ```js
     //by준영, 체크박스 전체선택,전체해제 기능_210307
     $("#allCheck").click(function(){
         var chk = $("#allCheck").prop("checked");
